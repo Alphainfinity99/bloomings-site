@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a Consult | Bloomings</title>
+<meta name="description" content="Book a consultation with Bloomings — straight advice from people who do this every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261215">
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="index.html">
+    <span class="logo-text">bloomings<span>.</span></span>
+    <span class="logo-anim" style="font-family:'Space Grotesk',sans-serif;font-size:25px;font-weight:500;letter-spacing:-.045em;color:#20191A">bloomings<span style="color:var(--wine)">.</span></span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="services.html">Services</a><a href="work.html">Work</a><a href="talent.html">Talent</a><a href="about.html">About</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a>
+  </nav>
+  <a class="btn btn-accent" href="consult.html">Book a consult <i>→</i></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+
+<div class="menu"><div>
+  <a class="big" href="index.html">Home</a><a class="big" href="services.html">Services</a><a class="big" href="work.html">Work</a>
+  <a class="big" href="talent.html">Talent</a><a class="big" href="about.html">About</a><a class="big" href="journal.html">Journal</a>
+  <a class="big" href="contact.html">Contact</a><a class="big" href="consult.html">Consult</a>
+</div>
+<div><p class="meta">London · Dubai · info@thebreakco.com</p></div></div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Consult</span>
+      <h1>Straight advice from people who <em>do this.</em></h1>
+      <p>Choose a session, pick a time, and we'll confirm within two hours.</p>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0">
+    <div class="wrap">
+
+      <!-- Step 1: session type -->
+      <div class="tiers" id="tier-row">
+        <button type="button" class="tier rv" data-key="creator" data-name="Creator chat" data-price="£60" data-duration="45 min">
+          <span style="font-size:12px;letter-spacing:.16em;color:var(--mute)">CREATORS</span>
+          <h3>Creator chat</h3>
+          <p>Pricing, negotiation, approaching brands, building a media kit.</p>
+          <small style="color:var(--soft);font-size:12px">45 minutes · video call</small>
+          <small style="color:var(--accent-text);font-size:12px;display:block;margin-top:10px">Fee shown before you confirm</small>
+        </button>
+        <button type="button" class="tier rv" style="--d:.1s" data-key="brand" data-name="Brand session" data-price="£120" data-duration="45 min">
+          <span style="font-size:12px;letter-spacing:.16em;color:var(--mute)">BRANDS</span>
+          <h3>Brand session</h3>
+          <p>New to working with creators? Briefs, budgets, best practice.</p>
+          <small style="color:var(--soft);font-size:12px">45 minutes · video call</small>
+          <small style="color:var(--accent-text);font-size:12px;display:block;margin-top:10px">Fee shown before you confirm</small>
+        </button>
+        <button type="button" class="tier rv" style="--d:.2s" data-key="team" data-name="Team workshop" data-price="£3,000" data-duration="Half day">
+          <span style="font-size:12px;letter-spacing:.16em;color:var(--mute)">TEAMS</span>
+          <h3>Team workshop</h3>
+          <p>Half-day upskilling and Q&A for team leaders, at your offices.</p>
+          <small style="color:var(--soft);font-size:12px">Half day · in-person</small>
+          <small style="color:var(--accent-text);font-size:12px;display:block;margin-top:10px">Fee shown before you confirm</small>
+        </button>
+      </div>
+
+      <!-- Step 2: calendar + form (shown after tier selected) -->
+      <div id="book-wrapper" style="display:none;margin-top:48px">
+
+        <div style="margin-bottom:28px">
+          <div id="selected-tier-label" style="font-size:13px;color:var(--soft)"></div>
+          <button id="change-tier" style="background:none;border:none;color:var(--accent-text);font-size:13px;cursor:pointer;padding:0;text-decoration:underline">Change session</button>
+        </div>
+
+        <div class="book-layout">
+          <!-- Calendar -->
+          <div>
+            <div class="cal-panel">
+              <div class="cal-nav">
+                <button id="cal-prev" aria-label="Previous month">&#8592;</button>
+                <div class="month-label" id="cal-month-label"></div>
+                <button id="cal-next" aria-label="Next month">&#8594;</button>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+            </div>
+
+            <!-- Time slots (shown after day selected) -->
+            <div id="slots-wrap" style="margin-top:16px;display:none">
+              <div style="font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--soft);text-transform:uppercase;margin-bottom:10px" id="slots-label"></div>
+              <div class="slots-panel" id="slots-grid"></div>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div>
+            <div id="summary-box" class="selected-summary" style="display:none"></div>
+
+            <form class="book-form-panel" id="book-form" novalidate>
+              <div>
+                <label for="bf-name">Your name</label>
+                <input id="bf-name" type="text" autocomplete="name" placeholder="Jane Smith" required>
+              </div>
+              <div>
+                <label for="bf-email">Email</label>
+                <input id="bf-email" type="email" autocomplete="email" placeholder="jane@brand.com" required>
+              </div>
+              <div>
+                <label for="bf-company">Company or channel <span style="font-weight:400;text-transform:none;font-size:11px;color:var(--soft)">(optional)</span></label>
+                <input id="bf-company" type="text" autocomplete="organization" placeholder="Acme Co · @yourchannel">
+              </div>
+              <div>
+                <label for="bf-goal">What do you want to get out of the session?</label>
+                <textarea id="bf-goal" rows="3" placeholder="A quick note helps us prepare." required></textarea>
+              </div>
+              <div>
+                <label for="bf-tz">Your timezone</label>
+                <select id="bf-tz">
+                  <option value="Europe/London">London (GMT)</option>
+                  <option value="Europe/Dublin">Dublin (GMT)</option>
+                  <option value="Asia/Dubai">Dubai (GST +4)</option>
+                  <option value="America/New_York">New York (ET)</option>
+                  <option value="America/Los_Angeles">Los Angeles (PT)</option>
+                  <option value="Asia/Singapore">Singapore (SGT +8)</option>
+                </select>
+              </div>
+              <div id="form-err" style="color:#e74c3c;font-size:12px;display:none"></div>
+              <button type="submit" class="btn btn-accent" id="book-submit" disabled>
+                Request this time <i>→</i>
+              </button>
+              <p style="font-size:11px;color:var(--soft);margin:0">We'll confirm availability by email within two hours. No charge taken until confirmed.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation -->
+      <div id="book-done" style="display:none">
+        <div class="book-confirmation">
+          <div class="check-icon">✓</div>
+          <h2 style="font-size:28px;margin-bottom:12px">Request sent</h2>
+          <p id="done-msg" style="color:var(--soft);max-width:440px;margin:0 auto 28px"></p>
+          <a class="btn btn-line" href="index.html">Back to home <i>→</i></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+  <div>
+    <a class="logo" href="index.html">
+      <span class="logo-text">bloomings<span>.</span></span>
+      <span class="logo-anim" style="font-family:'Space Grotesk',sans-serif;font-size:25px;font-weight:500;letter-spacing:-.045em;color:#20191A">bloomings<span style="color:var(--wine)">.</span></span>
+    </a>
+    Creator strategy between London and Dubai.
+  </div>
+  <nav>
+    <a href="services.html">Services</a><a href="work.html">Work</a><a href="talent.html">Talent</a>
+    <a href="about.html">About</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a>
+    <a href="consult.html">Consult</a><a href="mailto:info@thebreakco.com">info@thebreakco.com</a>
+  </nav>
+</div>
+<p class="small-print">Bloomings is a trading name of The Break Co. Agency Ltd. Registered in England and Wales, company number 15964015.</p>
+</div></footer>
+
+<script src="app.js?v=20261215"></script>
+
+
+
+<script>
+/* ── Booking flow ───────────────────────────────────────── */
+(function () {
+  // State
+  var selectedTier = null;
+  var selectedDay  = null;  // {y, m, d}
+  var selectedSlot = null;  // time string
+
+  // Available slots per day-of-week (0=Sun, 1=Mon...6=Sat)
+  // Mon–Fri only, two slots each
+  var SLOT_MAP = { 1:[['10:00','10:00 AM'],['14:00','2:00 PM'],['16:00','4:00 PM']], 2:[['09:00','9:00 AM'],['11:00','11:00 AM'],['15:00','3:00 PM']], 3:[['10:00','10:00 AM'],['13:00','1:00 PM'],['16:00','4:00 PM']], 4:[['09:30','9:30 AM'],['14:00','2:00 PM']], 5:[['10:00','10:00 AM'],['12:00','12:00 PM']] };
+
+  var calDate = new Date();
+  calDate.setDate(1);
+
+  var tierBtns    = document.querySelectorAll('.tier');
+  var bookWrapper = document.getElementById('book-wrapper');
+  var bookDone    = document.getElementById('book-done');
+  var calGrid     = document.getElementById('cal-grid');
+  var calLabel    = document.getElementById('cal-month-label');
+  var slotsWrap   = document.getElementById('slots-wrap');
+  var slotsGrid   = document.getElementById('slots-grid');
+  var slotsLabel  = document.getElementById('slots-label');
+  var summaryBox  = document.getElementById('summary-box');
+  var submitBtn   = document.getElementById('book-submit');
+  var tierLabel   = document.getElementById('selected-tier-label');
+
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  // ── Tier selection ──────────────────────────────────────
+  tierBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tierBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      selectedTier = { key: btn.dataset.key, name: btn.dataset.name, price: btn.dataset.price, duration: btn.dataset.duration };
+      tierLabel.innerHTML = '<strong>' + selectedTier.name + '</strong> · ' + selectedTier.duration;
+      bookWrapper.style.display = '';
+      renderCal();
+      window.scrollTo({ top: bookWrapper.offsetTop - 80, behavior: 'smooth' });
+    });
+  });
+
+  document.getElementById('change-tier').addEventListener('click', function () {
+    bookWrapper.style.display = 'none';
+    selectedTier = selectedDay = selectedSlot = null;
+    tierBtns.forEach(function (b) { b.classList.remove('active'); });
+    window.scrollTo({ top: document.getElementById('tier-row').offsetTop - 100, behavior: 'smooth' });
+  });
+
+  // ── Calendar ────────────────────────────────────────────
+  document.getElementById('cal-prev').addEventListener('click', function () {
+    calDate.setMonth(calDate.getMonth() - 1);
+    renderCal();
+  });
+  document.getElementById('cal-next').addEventListener('click', function () {
+    calDate.setMonth(calDate.getMonth() + 1);
+    renderCal();
+  });
+
+  function renderCal() {
+    calLabel.textContent = MONTHS[calDate.getMonth()] + ' ' + calDate.getFullYear();
+    calGrid.innerHTML = '';
+    DAYS.forEach(function (d) {
+      var el = document.createElement('div');
+      el.className = 'dow';
+      el.textContent = d;
+      calGrid.appendChild(el);
+    });
+    var today = new Date(); today.setHours(0,0,0,0);
+    var firstDay = new Date(calDate.getFullYear(), calDate.getMonth(), 1).getDay();
+    var daysInMonth = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 0).getDate();
+
+    for (var i = 0; i < firstDay; i++) {
+      var emp = document.createElement('div');
+      emp.className = 'day empty';
+      calGrid.appendChild(emp);
+    }
+    for (var d = 1; d <= daysInMonth; d++) {
+      var date = new Date(calDate.getFullYear(), calDate.getMonth(), d);
+      var dow  = date.getDay();
+      var el   = document.createElement('div');
+      el.className = 'day';
+      el.textContent = d;
+      var isPast = date < today;
+      var hasSlots = !isPast && SLOT_MAP[dow];
+      if (isPast) el.classList.add('past');
+      if (!hasSlots && !isPast) el.classList.add('past'); // weekend / no slots
+      if (hasSlots) el.classList.add('has-slots');
+      if (selectedDay && selectedDay.y === calDate.getFullYear() && selectedDay.m === calDate.getMonth() && selectedDay.d === d) {
+        el.classList.add('selected');
+      }
+      (function (day, dayOfWeek) {
+        el.addEventListener('click', function () {
+          if (!SLOT_MAP[dayOfWeek]) return;
+          selectedDay  = { y: calDate.getFullYear(), m: calDate.getMonth(), d: day, dow: dayOfWeek };
+          selectedSlot = null;
+          renderCal();
+          renderSlots();
+        });
+      })(d, dow);
+      calGrid.appendChild(el);
+    }
+  }
+
+  function renderSlots() {
+    if (!selectedDay) { slotsWrap.style.display = 'none'; return; }
+    var slots = SLOT_MAP[selectedDay.dow] || [];
+    slotsLabel.textContent = MONTHS[selectedDay.m] + ' ' + selectedDay.d;
+    slotsGrid.innerHTML = '';
+    slots.forEach(function (s) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slot-btn' + (selectedSlot === s[0] ? ' selected' : '');
+      btn.textContent = s[1];
+      btn.addEventListener('click', function () {
+        selectedSlot = s[0];
+        renderSlots();
+        updateSummary();
+        checkReady();
+      });
+      slotsGrid.appendChild(btn);
+    });
+    slotsWrap.style.display = '';
+  }
+
+  function updateSummary() {
+    if (!selectedTier || !selectedDay || !selectedSlot) { summaryBox.style.display = 'none'; return; }
+    var d = new Date(selectedDay.y, selectedDay.m, selectedDay.d);
+    var dateStr = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    summaryBox.innerHTML =
+      '<strong>' + selectedTier.name + '</strong> · ' + selectedTier.duration + '<br>' +
+      dateStr + ' at ' + selectedSlot +
+      '<div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(243,239,229,.15);font-size:14px">' +
+      'Session fee: <strong style="color:var(--accent-text)">' + selectedTier.price + '</strong>' +
+      '<span style="color:var(--soft);font-size:12px"> — payable only after we confirm your slot.</span></div>';
+    summaryBox.style.display = '';
+  }
+
+  function checkReady() {
+    submitBtn.disabled = !(selectedTier && selectedDay && selectedSlot);
+  }
+
+  // ── Form submit ─────────────────────────────────────────
+  document.getElementById('book-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name  = document.getElementById('bf-name').value.trim();
+    var email = document.getElementById('bf-email').value.trim();
+    var goal  = document.getElementById('bf-goal').value.trim();
+    var errEl = document.getElementById('form-err');
+    errEl.style.display = 'none';
+
+    if (!name) { errEl.textContent = 'Please enter your name.'; errEl.style.display = ''; return; }
+    if (!email || !email.includes('@')) { errEl.textContent = 'Please enter a valid email.'; errEl.style.display = ''; return; }
+    if (!goal) { errEl.textContent = 'Please tell us what you want to get from the session.'; errEl.style.display = ''; return; }
+    if (!selectedDay || !selectedSlot) { errEl.textContent = 'Please select a date and time.'; errEl.style.display = ''; return; }
+
+    var d = new Date(selectedDay.y, selectedDay.m, selectedDay.d);
+    var dateStr = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    var company = document.getElementById('bf-company').value.trim();
+    var tz = document.getElementById('bf-tz').value;
+
+    // Build mailto fallback (Supabase function can replace this)
+    var subject = encodeURIComponent('Consult request: ' + selectedTier.name + ' — ' + name);
+    var body = encodeURIComponent(
+      'Session: ' + selectedTier.name + ' (' + selectedTier.price + ')\n' +
+      'Date: ' + dateStr + ' at ' + selectedSlot + '\n' +
+      'Timezone: ' + tz + '\n\n' +
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      (company ? 'Company / channel: ' + company + '\n' : '') +
+      '\nGoal:\n' + goal
+    );
+    window.location.href = 'mailto:info@thebreakco.com?subject=' + subject + '&body=' + body;
+
+    // Show confirmation
+    document.getElementById('done-msg').textContent =
+      'We\'ve opened your email app with all the details. Send it and we\'ll reply within two hours to confirm ' +
+      dateStr + ' at ' + selectedSlot + '. Your session fee is ' + selectedTier.price + ', payable once confirmed.';
+    document.querySelector('section.pad').style.display = 'none';
+    bookDone.style.display = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  renderCal();
+})();
+</script>
+</body></html>
