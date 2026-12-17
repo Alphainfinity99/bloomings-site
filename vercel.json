@@ -3,5 +3,10 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/bloomings", "destination": "/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/insights/terms", "destination": "/insights/terms.html" },
+    { "source": "/insights/privacy", "destination": "/insights/privacy.html" },
+    { "source": "/insights/auth/tiktok/callback", "destination": "/insights/auth/tiktok/callback.html" }
   ]
 }

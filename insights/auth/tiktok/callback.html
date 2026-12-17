@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connecting TikTok | Break Insights</title>
+<style>
+:root{--ink:#20191A;--paper:#F8F3ED;--wine:#6B1D2D;--soft:#4A3E49}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:28px}
+.card{max-width:400px}
+.logo{font-family:'Space Grotesk',Georgia,sans-serif;font-size:22px;font-weight:500;letter-spacing:-.045em;margin-bottom:32px;display:block}
+.logo span{color:var(--wine)}
+h1{font-size:20px;font-weight:500;margin-bottom:12px}
+p{font-size:14px;color:var(--soft);line-height:1.6}
+.spinner{width:32px;height:32px;border:2px solid #E3D9CC;border-top-color:var(--wine);border-radius:50%;animation:spin 0.8s linear infinite;margin:24px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error{display:none;color:#9A2B43;font-size:14px;margin-top:16px}
+</style></head>
+<body>
+<div class="card">
+  <span class="logo">Break Insights<span>.</span></span>
+  <div class="spinner" id="spinner"></div>
+  <h1 id="title">Connecting your TikTok account…</h1>
+  <p id="msg">Please wait while we complete the authorisation.</p>
+  <p class="error" id="err"></p>
+</div>
+<script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get('code');
+  var state = params.get('state');
+  var error = params.get('error');
+  var errDesc = params.get('error_description');
+
+  if (error) {
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('title').textContent = 'Authorisation cancelled';
+    document.getElementById('msg').textContent = 'TikTok returned an error. You can close this window and try again.';
+    var errEl = document.getElementById('err');
+    errEl.textContent = errDesc || error;
+    errEl.style.display = 'block';
+    return;
+  }
+
+  if (!code) {
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('title').textContent = 'Something went wrong';
+    document.getElementById('msg').textContent = 'No authorisation code received. Please close this window and try again.';
+    return;
+  }
+
+  // Post the code and state back to the main app
+  // The main app (the-break-insights.vercel.app) opened this in a popup or redirect
+  if (window.opener) {
+    window.opener.postMessage({ type: 'TIKTOK_AUTH', code: code, state: state }, 'https://the-break-insights.vercel.app');
+    document.getElementById('title').textContent = 'TikTok connected!';
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('msg').textContent = 'You can close this window. Returning you to Break Insights…';
+    setTimeout(function() { window.close(); }, 2000);
+  } else {
+    // Direct redirect flow -- forward to main app with the code
+    var redirect = 'https://the-break-insights.vercel.app/integrations?tiktok_code=' + encodeURIComponent(code) + '&state=' + encodeURIComponent(state || '');
+    window.location.href = redirect;
+  }
+})();
+</script>
+</body></html>
